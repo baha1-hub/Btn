@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love App</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff4e8b, #ff9ecb);
+}
+
+/* الكارد */
+.container {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+h1 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* الصورة */
+img {
+    width: 180px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+/* الأزرار */
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* زر Yes */
+#yesBtn {
+    background: linear-gradient(45deg, #00ffcc, #00ff88);
+    color: black;
+    box-shadow: 0 5px 15px rgba(0,255,150,0.4);
+    z-index: 2;
+}
+
+/* زر No */
+#noBtn {
+    background: linear-gradient(45deg, #ff4d4d, #ff1a1a);
+    color: white;
+    box-shadow: 0 5px 15px rgba(255,0,0,0.4);
+    z-index: 1;
+}
+
+/* رسالة النهاية */
+.final {
+    font-size: 26px;
+    color: white;
+    margin-top: 10px;
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    from {transform: scale(0);}
+    to {transform: scale(1);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="question">Do you love me? ❤️</h1>
+
+    <!-- الصورة -->
+    <img id="sticker" src="img1.png">
+
+    <!-- الأزرار -->
+    <div class="buttons" id="buttons">
+        <button id="yesBtn">Yes 😍</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+
+    <div id="finalMessage"></div>
+</div>
+
+<script>
+let noClicks = 0;
+
+const questions = [
+    "Are you sure? 😢",
+    "Think again 💔",
+    "Please? 🥺",
+    "Don't break my heart 💔",
+    "I'm gonna cry 😭",
+    "Last chance 😳"
+];
+
+// الصور
+const images = [
+    "img1.png", // ينتظر
+    "img2.png", // حزين
+    "img3.png", // يبكي
+    "img4.png"  // سعيد
+];
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const img = document.getElementById("sticker");
+
+noBtn.onclick = () => {
+    noClicks++;
+
+    // تكبير Yes
+    yesBtn.style.transform = `scale(${1 + noClicks * 0.25})`;
+
+    // تصغير واختفاء No
+    let scale = Math.max(1 - noClicks * 0.15, 0);
+    let opacity = Math.max(1 - noClicks * 0.2, 0);
+
+    noBtn.style.transform = `scale(${scale}) translateY(${noClicks * 15}px)`;
+    noBtn.style.opacity = opacity;
+
+    if (opacity <= 0) noBtn.style.display = "none";
+
+    // تغيير السؤال
+    document.getElementById("question").innerText =
+        questions[noClicks % questions.length];
+
+    // تغيير الصورة حسب عدد الضغطات
+    if (noClicks === 1) img.src = images[1]; // حزين
+    if (noClicks >= 2) img.src = images[2]; // يبكي
+};
+
+yesBtn.onclick = () => {
+    document.getElementById("buttons").style.display = "none";
+
+    // الصورة السعيدة
+    img.src = images[3];
+
+    document.getElementById("question").innerText = "";
+
+    document.getElementById("finalMessage").innerHTML =
+        "<div class='final'>I love you too ❤️😍</div>";
+};
+</script>
+
+</body>
+</html>
